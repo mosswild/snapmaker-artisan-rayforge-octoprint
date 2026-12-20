@@ -7,11 +7,11 @@ Ready-to-use, sanitized configuration files, macros, G-code dialect, calibrated 
 ## What's Included
 
 - **`rayforge/machines/2f6a259c-d50c-4563-bba6-0d9518211f7b.yaml`** — Snapmaker Artisan machine profile with:
-  - 40W & 10W laser heads (`frame_repeat_count: 1`, 40W `pointer_offset_x: -21.6`, `pointer_offset_y: 0.0`)
+  - 40W full-power (`tool_number: 1`), **40W Half-Power / 20W** (`tool_number: 0` for finer engraving), and 10W laser heads (`frame_repeat_count: 1`, 40W `pointer_offset_x: -21.6`, `pointer_offset_y: 0.0`)
   - 8 workflow macros (`Crosshair On/Off`, `Zero Origin at Crosshair`, `Zero Origin Here`, `Enclosure Fan On/Off`, `Park Head (Upper Right)`, `Return to Origin (Crosshair)`)
   - Automatic **`WORKFLOW_START`** (turns crosshair off + unlocks laser with `M2000 L1 P0`) and **`WORKFLOW_END`** (`M400` + `M5` + re-locks laser `M2000 L1 P1` + double-blinks enclosure LEDs `M2000 W1 P0/P100` to signal *done & locked*)
-- **`rayforge/dialects/c361162b-4289-43bb-8a98-532f5f55fe9b.yaml`** — `Snapmaker Marlin` dialect (`M8`/`M9` air assist pump, no `G28 R` homing surprise, `M400`/`M5`/`M9`/`M2000 L1 P1` postscript failsafe, and crosshair return to `(0, 0)`).
-- **`rayforge/recipes/` & `rayforge/materials/`** — 9 40W recipes (all with `air_assist: true`, including a test-grid calibrated **3 mm Basswood Cut** at `625 mm/min`, 100% power, 1 pass) + 4 10W recipes.
+- **`rayforge/dialects/c361162b-4289-43bb-8a98-532f5f55fe9b.yaml`** — `Snapmaker Marlin` dialect with **inline laser power** (`continuous_laser_mode: true`, `M3 S0`, inline `S` on motion moves so overscan doesn't stop & over-burn raster edges), automatic **40W/20W half-diode switching** (`tool_change: M400\nM2000 L23 P{tool_number}`), `M8`/`M9` air assist pump, `M400`/`M5`/`M9`/`M2000 L23 P1`/`M2000 L1 P1` postscript failsafe, and crosshair return to `(0, 0)`.
+- **`rayforge/recipes/` & `rayforge/materials/`** — 9 40W recipes (all with `air_assist: true`, including a test-grid calibrated **3 mm Basswood Cut** at `625 mm/min`, 100% power, 1 pass, and Basswood engraving recipes wired to the **40W Half-Power / 20W** head) + 4 10W recipes.
 - **`octoprint/octoprint_gcode_scripts.json`** — Jinja2-conditional `afterPrintCancelled`, `afterPrintPaused`, and `beforePrintResumed` scripts that behave safely for **both** 3D printing (`Artisan` profile) and Laser (`Artisan Laser` profile).
 - **`octoprint/octoprint_laser_extras.json`** — `Artisan Laser` OctoPrint printer profile, blue `• LASER` navbar CSS for **UI Customizer**, and a `Suppress Snapmaker status` terminal filter.
 - **`docs/artisan_40w_rayforge_sop.md`** — Full step-by-step operating procedure with screenshots and `1.15.0-beta5` workarounds.

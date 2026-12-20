@@ -10,7 +10,7 @@ min_thickness_mm: null
 max_thickness_mm: null
 setting_dicts:
 - name: selected_head_uid
-  value: 70a7d7de-539b-4e45-a206-bc81558d7e4c
+  value: e8b4c9a1-7f32-4d6e-9b14-2c8a5e0f3d71
   recipe_apply: true
 - name: power
   value: 0.15

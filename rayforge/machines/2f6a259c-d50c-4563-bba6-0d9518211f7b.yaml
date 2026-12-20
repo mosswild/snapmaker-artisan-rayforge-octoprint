@@ -116,7 +116,7 @@ machine:
   - type: LaserHead
     uid: 70a7d7de-539b-4e45-a206-bc81558d7e4c
     name: 40W Laser
-    tool_number: 0
+    tool_number: 1
     model_path: Snapmaker40WLaserModulev3.glb
     transform:
     - 600.0
@@ -150,6 +150,51 @@ machine:
     laser_type: diode
     wavelength_nm: 455.0
     max_power_watts: 40.0
+    pwm_frequency: 500
+    max_pwm_frequency: 5000
+    pulse_width: 50
+    min_pulse_width: 5
+    max_pulse_width: 500
+    pointer_offset_enabled: true
+    pointer_offset_x: -21.6
+    pointer_offset_y: 0.0
+  - type: LaserHead
+    uid: e8b4c9a1-7f32-4d6e-9b14-2c8a5e0f3d71
+    name: 40W Laser (Half-Power / 20W)
+    tool_number: 0
+    model_path: Snapmaker40WLaserModulev3.glb
+    transform:
+    - 600.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 600.0
+    - 0.0
+    - 0.0
+    - -0.0
+    - 0.0
+    - 600.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+    head_class: LaserHead
+    max_power: 255
+    frame_power_percent: 0.0
+    focus_power_percent: 0.0
+    frame_speed: 0
+    frame_repeat_count: 1
+    frame_corner_pause: 0
+    spot_size_mm:
+    - 0.08
+    - 0.1
+    cut_color: '#ff00ff'
+    focal_distance: 25.0
+    laser_type: diode
+    wavelength_nm: 455.0
+    max_power_watts: 20.0
     pwm_frequency: 500
     max_pwm_frequency: 5000
     pulse_width: 50

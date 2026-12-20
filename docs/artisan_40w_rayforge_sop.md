@@ -11,7 +11,7 @@
 | :--- | :--- |
 | **CAM / Sender** | Rayforge `1.15.0-beta5` (macOS universal) |
 | **Print Server** | OctoPrint `2.0.3` at `http://<YOUR_OCTOPRINT_IP>` (`/dev/ttyUSB0`, `115200` baud) |
-| **Machine / Head** | Snapmaker Artisan — **40W Diode Laser** (`spot_size_mm: [0.1, 0.15]`) |
+| **Machine / Head** | Snapmaker Artisan — **40W Diode Laser** (`tool_number: 1`, `spot_size_mm: [0.1, 0.15]`) + **40W Half-Power / 20W** (`tool_number: 0`, `spot_size_mm: [0.08, 0.1]`) |
 | **Crosshair Offset** | Red crosshair is **`21.6 mm` left (`-X`)**, **`0.0 mm` Y** of the laser nozzle (`pointer_offset_x: -21.6`, `pointer_offset_y: 0.0`) |
 | **Frame Repeats** | `1` pass (configured on both 40W and 10W heads) |
 | **Machine Config** | [2f6a259c-d50c-4563-bba6-0d9518211f7b.yaml](../rayforge/machines/2f6a259c-d50c-4563-bba6-0d9518211f7b.yaml) |
@@ -110,8 +110,10 @@
 | **Dialect Preamble** | `G21`, `G90`, `G0 S0`, `G1 S0`, `G54` | Yes |
 | **`WORKFLOW_START` Hook** | `M2000 L13 P0` (crosshair off), `M2000 L1 P0` (unlock laser) | **No** (cuts only) |
 | **Air Assist On / Off** | `M8` / `M9` (40W air assist pump) | **No** (cuts only) |
+| **40W / 20W Mode (`tool_change`)** | `M400`, `M2000 L23 P0` (20W half-diode) / `M2000 L23 P1` (40W full) | **No** (cuts only) |
+| **Inline Laser Power** | `M3 S0` + inline `G1 ... S{power}` / `S0` (`continuous_laser_mode: true`) | **No** (cuts only) |
 | **`WORKFLOW_END` Hook** | `M400`, `M5`, `M2000 L1 P1` (lock), double-blink `M2000 W1 P0/P100` | **No** (cuts only) |
-| **Dialect Postscript** | `M400`, `M5`, `M9`, `M2000 L1 P1`, `G0 X21.6 Y0 F3000` | Yes |
+| **Dialect Postscript** | `M400`, `M5`, `M9`, `M2000 L23 P1`, `M2000 L1 P1`, `G0 X21.6 Y0 F3000` | Yes |
 | **OctoPrint `afterPrintCancelled`** | `M5`, `M9`, `M2000 L1 P1` *(stops in place on `Artisan Laser`; 3D-printer cancel lines run only on other profiles)* | On Cancel |
 
 ---
@@ -123,8 +125,8 @@ All 9 40W recipes have **`air_assist: true`** (`recipe_apply: true`) enabled:
 | Recipe | Speed (mm/min) | Power | Passes | Air Assist |
 | :--- | :---: | :---: | :---: | :---: |
 | **40W — 3mm Basswood Cut** *(calibrated)* | `625` | `100%` | `1` | On (`M8`) |
-| **40W — Basswood Engraving** | `4200` | `20%` | `1` | On (`M8`) |
-| **40W — Basswood Light Engraving** | `3800` | `15%` | `1` | On (`M8`) |
+| **40W — Basswood Engraving** *(Half-Power / 20W)* | `4200` | `20%` | `1` | On (`M8`) |
+| **40W — Basswood Light Engraving** *(Half-Power / 20W)* | `3800` | `15%` | `1` | On (`M8`) |
 | **40W — Basswood Vector Score** | `6000` | `20%` | `1` | On (`M8`) |
 | **40W — 3mm Cardboard Cut** | `2000` | `75%` | `1` | On (`M8`) |
 | **40W — 3mm Cardboard Fold Perforation** | `2000` | `75%` | `1` | On (`M8`) |
