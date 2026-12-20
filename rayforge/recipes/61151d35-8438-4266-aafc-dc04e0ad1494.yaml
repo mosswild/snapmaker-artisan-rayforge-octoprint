@@ -1,0 +1,23 @@
+uid: 61151d35-8438-4266-aafc-dc04e0ad1494
+name: 10W — Basswood Vector Engraving
+description: Migrated from Snapmaker 10W Material Library (Basswood / Vector Engraving Settings — Wood Engraving)
+target_step_types:
+- EngraveStep
+target_machine_id: 2f6a259c-d50c-4563-bba6-0d9518211f7b
+material_uid: basswood
+min_thickness_mm: null
+max_thickness_mm: null
+setting_dicts:
+- name: selected_head_uid
+  value: a81c20ba-5db4-4fdd-8d13-0f6796544cef
+  recipe_apply: true
+- name: power
+  value: 0.5
+  recipe_apply: true
+- name: cut_speed
+  value: 1200
+  recipe_apply: true
+- name: air_assist
+  value: false
+  recipe_apply: true
+transformer_dicts: []

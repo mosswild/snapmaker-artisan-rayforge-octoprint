@@ -1,0 +1,23 @@
+uid: f0c60ab4-98fd-49da-aeed-fcdac08132e2
+name: 40W — 5mm MDF/Engineered Wood Cut
+description: Migrated from Snapmaker 40W Material Library (MDF / 5mm MDF/Engineered Wood Cut)
+target_step_types:
+- ContourStep
+target_machine_id: 2f6a259c-d50c-4563-bba6-0d9518211f7b
+material_uid: mdf
+min_thickness_mm: 5.0
+max_thickness_mm: 5.0
+setting_dicts:
+- name: selected_head_uid
+  value: 70a7d7de-539b-4e45-a206-bc81558d7e4c
+  recipe_apply: true
+- name: power
+  value: 1.0
+  recipe_apply: true
+- name: cut_speed
+  value: 540
+  recipe_apply: true
+- name: air_assist
+  value: true
+  recipe_apply: true
+transformer_dicts: []

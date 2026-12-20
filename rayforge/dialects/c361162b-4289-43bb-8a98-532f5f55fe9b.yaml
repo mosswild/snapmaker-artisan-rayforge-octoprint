@@ -1,0 +1,55 @@
+label: Snapmaker Marlin
+description: G-code for Snapmaker Marlin
+laser_on: M3 S{power:.0f}
+laser_off: M5
+focus_laser_on: M3 S{power:.0f}
+tool_change: T{tool_number}
+set_speed: ''
+travel_move: G0{x_cmd}{y_cmd}{z_cmd}{extra_cmd}{f_command}
+linear_move: G1{x_cmd}{y_cmd}{z_cmd}{extra_cmd}{f_command}
+arc_cw: G2{x_cmd}{y_cmd}{z_cmd}{extra_cmd} I{i} J{j}{f_command}
+arc_ccw: G3{x_cmd}{y_cmd}{z_cmd}{extra_cmd} I{i} J{j}{f_command}
+bezier_cubic: G5{x_cmd}{y_cmd}{extra_cmd} I{i} J{j} P{p} Q{q}{f_command}
+air_assist_on: M8
+air_assist_off: M9
+home_all: G28
+home_axis: G28 {axis_letter}
+move_to: G0 X{x} Y{y}{z_cmd} F{speed}
+jog: G91 G0 F{speed}
+clear_alarm: M999
+set_wcs_offset: G10 L2 P{p_num} X{x} Y{y} Z{z}
+probe_cycle: G38.2 {axis_letter}{max_travel} F{feed_rate}
+move_to_park: ''
+dwell: G4 P{seconds:.3f}
+spindle_on_cw: M3 S{rpm}
+spindle_on_ccw: M4 S{rpm}
+spindle_off: M5
+coolant_flood: M8
+coolant_mist: M7
+coolant_off: M9
+emergency_stop: M112
+preamble:
+- ';header_type: laser'
+- ';machine: artisan'
+- ';gcode_flavor: grbl'
+- ';renderMethod: line'
+- ';max_power: 255'
+- G21 ; Set units to mm
+- G90 ; Absolute positioning
+- G0 S0
+- G1 S0
+postscript:
+- M400 ; Wait for all moves to finish
+- M5 ; Ensure laser is off
+- M9 ; Ensure air assist pump is off
+- M2000 L1 P1 ; Lock laser
+- G0 X21.6 Y0 F3000 ; Return 40W crosshair to (0,0) (crosshair is 21.6mm left of nozzle)
+inject_wcs_after_preamble: true
+can_g0_with_speed: true
+omit_unchanged_coords: true
+continuous_laser_mode: false
+modal_feedrate: false
+uid: c361162b-4289-43bb-8a98-532f5f55fe9b
+is_custom: true
+parent_uid: marlin
+extra: {}

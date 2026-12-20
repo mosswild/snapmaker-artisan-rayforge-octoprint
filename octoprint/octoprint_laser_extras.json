@@ -1,0 +1,78 @@
+{
+  "printer_profile_artisan_laser": {
+    "axes": {
+      "e": {
+        "inverted": false,
+        "speed": 300
+      },
+      "x": {
+        "inverted": false,
+        "speed": 6000
+      },
+      "y": {
+        "inverted": false,
+        "speed": 6000
+      },
+      "z": {
+        "inverted": false,
+        "speed": 200
+      }
+    },
+    "color": "blue",
+    "current": true,
+    "default": false,
+    "extruder": {
+      "count": 1,
+      "defaultExtrusionLength": 5,
+      "nozzleDiameter": 0.15,
+      "offsets": [
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "sharedNozzle": false
+    },
+    "heatedBed": false,
+    "heatedChamber": false,
+    "id": "artisan_laser",
+    "model": "Snapmaker Artisan (10W / 40W Laser)",
+    "name": "Artisan Laser",
+    "resource": "http://<YOUR_OCTOPRINT_IP>/api/printerprofiles/artisan_laser",
+    "volume": {
+      "custom_box": false,
+      "depth": 400.0,
+      "formFactor": "rectangular",
+      "height": 400.0,
+      "origin": "lowerleft",
+      "width": 400.0
+    }
+  },
+  "uicustomizer_customCSS": "/* Highlight OctoPrint navbar in blue when Artisan Laser profile is selected */\nbody:has(#connection option[value=\"artisan_laser\"]:checked) #navbar .navbar-inner {\n  background: linear-gradient(90deg, #0b2545 0%, #134074 100%) !important;\n  border-bottom: 3px solid #38bdf8 !important;\n}\nbody:has(#connection option[value=\"artisan_laser\"]:checked) #navbar .brand::after {\n  content: \"  \u2022  LASER\";\n  color: #38bdf8;\n  font-weight: 700;\n  font-size: 0.85em;\n}\n",
+  "terminalFilters": [
+    {
+      "name": "Suppress temperature messages",
+      "regex": "((Send:|>>>)\\s+(N\\d+\\s+)?M105)|((Recv:|<<<)\\s+(ok\\s+([PBN]\\d+\\s+)*)?([BCLPR]|T\\d*):-?\\d+)"
+    },
+    {
+      "name": "Suppress SD status messages",
+      "regex": "((Send:|>>>)\\s+(N\\d+\\s+)?M27)|((Recv:|<<<)\\s+SD printing byte)|((Recv:|<<<)\\s+Not SD printing)"
+    },
+    {
+      "name": "Suppress position messages",
+      "regex": "((Send:|>>>)\\s+(N\\d+\\s+)?M114)|((Recv:|<<<)\\s+(ok\\s+)?X:[+-]?([0-9]*[.])?[0-9]+\\s+Y:[+-]?([0-9]*[.])?[0-9]+\\s+Z:[+-]?([0-9]*[.])?[0-9]+\\s+E\\d*:[+-]?([0-9]*[.])?[0-9]+).*"
+    },
+    {
+      "name": "Suppress wait responses",
+      "regex": "(Recv:|<<<)\\s+wait"
+    },
+    {
+      "name": "Suppress processing responses",
+      "regex": "(Recv:|<<<)\\s+(echo:\\s*)?busy:\\s*processing"
+    },
+    {
+      "name": "Suppress Snapmaker status",
+      "regex": "(Recv:|<<<)\\s+sys_staus:"
+    }
+  ]
+}

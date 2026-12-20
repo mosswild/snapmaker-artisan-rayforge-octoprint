@@ -1,0 +1,28 @@
+uid: e93b7d38-cc33-4227-b2ec-40383fd06c9d
+name: 10W — Paper Perforation
+description: Perforate printer paper or cardstock for fold lines and tear-off tabs (air assist off)
+target_step_types:
+- ContourStep
+target_machine_id: 2f6a259c-d50c-4563-bba6-0d9518211f7b
+material_uid: paper
+min_thickness_mm: 0.1
+max_thickness_mm: 0.1
+setting_dicts:
+- name: selected_head_uid
+  value: a81c20ba-5db4-4fdd-8d13-0f6796544cef
+  recipe_apply: true
+- name: power
+  value: 0.9
+  recipe_apply: true
+- name: cut_speed
+  value: 1800
+  recipe_apply: true
+- name: air_assist
+  value: false
+  recipe_apply: true
+transformer_dicts:
+- name: PerforationTransformer
+  enabled: true
+  cut_length: 1.5
+  skip_length: 1.0
+  recipe_apply: true

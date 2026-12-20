@@ -1,0 +1,364 @@
+machine:
+  name: Snapmaker Artisan
+  driver: OctoPrintDriver
+  driver_args:
+    host: <YOUR_OCTOPRINT_IP>
+    port: 80
+    path: /
+    api_key: '{"api_key": "<YOUR_OCTOPRINT_API_KEY>"}'
+  driver_config: {}
+  auto_connect: true
+  clear_alarm_on_connect: false
+  placeholder: false
+  home_on_start: false
+  park_position_after_homing: null
+  single_axis_homing_enabled: true
+  z_homing_mode: null
+  dialect_uid: c361162b-4289-43bb-8a98-532f5f55fe9b
+  active_wcs: G54
+  coordinate_systems:
+  - name: G54
+    offset:
+    - 0.0
+    - 0.0
+    - 0.0
+  - name: G55
+    offset:
+    - 0.0
+    - 0.0
+    - 0.0
+  - name: G56
+    offset:
+    - 0.0
+    - 0.0
+    - 0.0
+  - name: G57
+    offset:
+    - 0.0
+    - 0.0
+    - 0.0
+  - name: G58
+    offset:
+    - 0.0
+    - 0.0
+    - 0.0
+  - name: G59
+    offset:
+    - 0.0
+    - 0.0
+    - 0.0
+  supports_arcs: true
+  supports_curves: false
+  arc_tolerance: 0.03
+  axes:
+    configs:
+    - letter: X
+      axis_type: linear
+      extents:
+      - 0
+      - 400.0
+      direction: normal
+      resolution: 0.01
+    - letter: Y
+      axis_type: linear
+      extents:
+      - 0
+      - 400.0
+      direction: normal
+      resolution: 0.01
+    - letter: Z
+      axis_type: linear
+      extents:
+      - -50
+      - 50
+      direction: normal
+      resolution: 0.01
+    - letter: B
+      axis_type: rotary
+      extents:
+      - 0
+      - 360
+      direction: normal
+      resolution: 0.01
+      rotary_diameter: 25.0
+  axis_extents:
+  - 400.0
+  - 400.0
+  work_margins:
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  soft_limits: null
+  soft_limits_enabled: false
+  origin: bottom_left
+  panel_orientation: native
+  reverse_x_axis: false
+  reverse_y_axis: false
+  reverse_z_axis: false
+  rotary_enabled_default: false
+  default_rotary_module_uid: null
+  wcs_origin_is_workarea_origin: false
+  source_profile_id: Snapmaker Artisan
+  reviewed_profile_hash: 91d6e9ceb3ecb32abb66704504a022da49232f5ab932f1903f0ea589fecbd541
+  device_notes: null
+  user_notes: "Snapmaker Artisan 40W Diode Laser (via OctoPrint):\n- Crosshair offset:\
+    \ red crosshair is 21.6 mm LEFT (-X) and 0 mm Y of the laser nozzle.\n  When crosshair\
+    \ is aimed at (0,0), the nozzle is at X21.6 Y0.\n  -> Zero Origin at Crosshair:\
+    \ G92 X21.6 Y0 Z0\n  -> Return crosshair to origin: G0 X21.6 Y0 F3000\n- Laser\
+    \ safety lock: unlocked automatically on WORKFLOW_START (M2000 L1 P0),\n  re-locked\
+    \ on WORKFLOW_END / postscript / OctoPrint cancel (M400 + M5 + M2000 L1 P1).\n\
+    - Air assist pump: M8 (on) / M9 (off). Enclosure fan: M2000 W2 P100 / P0.\n"
+  schema_version: 1
+  usb_vid: null
+  usb_pid: null
+  heads:
+  - type: LaserHead
+    uid: 70a7d7de-539b-4e45-a206-bc81558d7e4c
+    name: 40W Laser
+    tool_number: 0
+    model_path: Snapmaker40WLaserModulev3.glb
+    transform:
+    - 600.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 600.0
+    - 0.0
+    - 0.0
+    - -0.0
+    - 0.0
+    - 600.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+    head_class: LaserHead
+    max_power: 255
+    frame_power_percent: 0.0
+    focus_power_percent: 0.0
+    frame_speed: 0
+    frame_repeat_count: 1
+    frame_corner_pause: 0
+    spot_size_mm:
+    - 0.1
+    - 0.15
+    cut_color: '#ff00ff'
+    focal_distance: 25.0
+    laser_type: diode
+    wavelength_nm: 455.0
+    max_power_watts: 40.0
+    pwm_frequency: 500
+    max_pwm_frequency: 5000
+    pulse_width: 50
+    min_pulse_width: 5
+    max_pulse_width: 500
+    pointer_offset_enabled: true
+    pointer_offset_x: -21.6
+    pointer_offset_y: 0.0
+  - type: LaserHead
+    uid: a81c20ba-5db4-4fdd-8d13-0f6796544cef
+    name: 10W Laser
+    tool_number: 0
+    model_path: null
+    transform:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+    max_power: 255
+    frame_power_percent: 2.0
+    focus_power_percent: 0.0
+    frame_speed: 0
+    frame_repeat_count: 1
+    frame_corner_pause: 0
+    spot_size_mm:
+    - 0.05
+    - 0.2
+    cut_color: '#ff00ff'
+    focal_distance: 0.0
+    laser_type: diode
+    wavelength_nm: 0.0
+    max_power_watts: 10.0
+    pwm_frequency: 500
+    max_pwm_frequency: 5000
+    pulse_width: 50
+    min_pulse_width: 5
+    max_pulse_width: 500
+    pointer_offset_enabled: false
+    pointer_offset_x: 0.0
+    pointer_offset_y: 0.0
+  - type: SpindleHead
+    uid: 0f90cff4-aa66-4994-935d-eb337ad03809
+    name: 200W CNC
+    tool_number: 0
+    model_path: null
+    transform:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+    max_rpm: 18000
+    min_rpm: 0
+    cooling_methods: []
+  cameras:
+  - id: 4fc252a9-fab8-4341-99e6-3bfdacd1aa0a
+    name: http://octopi.local/webcam/?action=snapshot
+    enabled: false
+    source_type: http_stream
+    source_config:
+      uri: http://octopi.local/webcam/?action=snapshot
+    white_balance: null
+    contrast: 50.0
+    brightness: 0.0
+    transparency: 0.19886363636363635
+    denoise: 0.0
+    prefer_yuyv: false
+    outside_view_enabled: false
+    outside_view_margin_mm: 30.0
+    outside_view_transparency: 0.65
+    distortion_k1: 0.0
+    distortion_k2: 0.0
+    distortion_p1: 0.0
+    distortion_p2: 0.0
+    distortion_k3: 0.0
+    resolution: null
+    image_to_world: null
+  rotary_modules:
+  - uid: c1ca7ec2-00b4-4ae6-b4b0-5f7c5b192fc5
+    name: Rotary Module
+    axis: B
+    mode: true_4th_axis
+    default_diameter: 25.0
+    max_workpiece_length: 170.0
+    rotary_type: jaws
+    model_path: null
+    transform:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+  nogo_zones: []
+  bed_mesh: null
+  default_post_processors_dicts: []
+  capabilities: null
+  hookmacros:
+    WORKFLOW_START:
+      uid: 218a2e0c-ee39-4839-9c3f-750136429905
+      name: Unlock Laser for Cut
+      code:
+      - M2000 L13 P0 ; Crosshair off
+      - M2000 L1 P0 ; Unlock laser
+      enabled: true
+    WORKFLOW_END:
+      uid: b38c3e58-9e4a-4aaa-aa53-af0f1baf4121
+      name: Lock Laser After Cut
+      code:
+      - M400 ; Wait for all moves to finish
+      - M5 ; Laser off
+      - M2000 L1 P1 ; Lock laser
+      enabled: true
+  macros:
+    9daf3e82-a630-408a-bf22-d0b3f7fd5392:
+      uid: 9daf3e82-a630-408a-bf22-d0b3f7fd5392
+      name: Crosshair On - 40W Diode Laser
+      code:
+      - M2000 L13 P1
+      enabled: true
+    beefe0e0-9fbc-48a7-b4cf-cbf038ac2c61:
+      uid: beefe0e0-9fbc-48a7-b4cf-cbf038ac2c61
+      name: Crosshair Off - 40W Diode Laser
+      code:
+      - M2000 L13 P0
+      enabled: true
+    c70c8dca-b593-4b11-8247-7603b2e18e14:
+      uid: c70c8dca-b593-4b11-8247-7603b2e18e14
+      name: Zero Origin Here
+      code:
+      - G92 X0 Y0 Z0
+      enabled: true
+    ae986c41-25d0-483f-9fe5-e3804764613b:
+      uid: ae986c41-25d0-483f-9fe5-e3804764613b
+      name: Zero Origin at Crosshair
+      code:
+      - ; 40W crosshair is 21.6mm left (-X) of nozzle, so nozzle is at X21.6 Y0
+      - G92 X21.6 Y0 Z0
+      enabled: true
+    3b77acef-1814-432e-9894-16ee2193bc56:
+      uid: 3b77acef-1814-432e-9894-16ee2193bc56
+      name: Enclosure Fan On
+      code:
+      - M2000 W2 P100
+      enabled: true
+    4d957d1d-97af-48a5-a58f-e3e2d1cb2021:
+      uid: 4d957d1d-97af-48a5-a58f-e3e2d1cb2021
+      name: Enclosure Fan Off
+      code:
+      - M2000 W2 P0
+      enabled: true
+    45372c8a-e578-4852-a478-8a175ff550da:
+      uid: 45372c8a-e578-4852-a478-8a175ff550da
+      name: Park Head (Upper Right)
+      code:
+      - G90
+      - G53 G0 X380 Y380 F3000
+      enabled: true
+    1da66d51-1ff8-449d-9878-2b24a7ccf433:
+      uid: 1da66d51-1ff8-449d-9878-2b24a7ccf433
+      name: Return to Origin (Crosshair)
+      code:
+      - ; Moves nozzle to X21.6 Y0 so 40W crosshair lands back on (0,0)
+      - G90
+      - G0 X21.6 Y0 F3000
+      enabled: true
+  speeds:
+    max_cut_speed: 6000
+    max_travel_speed: 6000
+    acceleration: 1000
+    jog_speed: 980
+  bidir_offset_table: []
+  gcode:
+    gcode_precision: 3
+  units:
+    unit_system: metric
+  machine_hours:
+    total_hours: 0.14494706560346876
+    counters: {}

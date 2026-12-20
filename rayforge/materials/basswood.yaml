@@ -1,0 +1,15 @@
+uid: basswood
+name:
+  default: Basswood
+description:
+  default: Fine-grained, light softwood ideal for laser cutting and engraving
+category:
+  default: Wood
+appearance:
+  absorption:
+    blue: 0.7
+    ir: 0.25
+    co2: 0.9
+  pattern: wood_grain
+  texture: basswood.webp
+  texture_size_mm: 300

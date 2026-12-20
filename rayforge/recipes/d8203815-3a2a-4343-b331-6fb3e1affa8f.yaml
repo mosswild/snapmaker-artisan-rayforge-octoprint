@@ -1,0 +1,105 @@
+uid: d8203815-3a2a-4343-b331-6fb3e1affa8f
+name: "40W \u2014 5mm MDF Cut (2-Pass)"
+description: Proven 40W 2-pass cut for 5mm MDF from LightBurn projects (Gravestones,
+  skadis-17x17)
+target_step_types:
+- ContourStep
+target_machine_id: 2f6a259c-d50c-4563-bba6-0d9518211f7b
+material_uid: mdf
+min_thickness_mm: 5.0
+max_thickness_mm: 5.0
+setting_dicts:
+- name: selected_head_uid
+  value: 70a7d7de-539b-4e45-a206-bc81558d7e4c
+  recipe_apply: true
+- name: power
+  value: 1.0
+  recipe_apply: true
+- name: power_mode
+  value: DYNAMIC
+  recipe_apply: false
+- name: cut_speed
+  value: 600
+  recipe_apply: true
+- name: travel_speed
+  value: 5000
+  recipe_apply: false
+- name: air_assist
+  value: true
+  recipe_apply: true
+- name: tab_power
+  value: 0.0
+  recipe_apply: false
+- name: frequency
+  value: 0
+  recipe_apply: false
+- name: pulse_width
+  value: 0
+  recipe_apply: false
+- name: cut_side
+  value: CENTERLINE
+  recipe_apply: false
+- name: offset_mm
+  value: 0.0
+  recipe_apply: false
+- name: offset_y_mm
+  value: 0.0
+  recipe_apply: false
+- name: cut_order
+  value: INSIDE_OUTSIDE
+  recipe_apply: false
+- name: operates_on
+  value: 7
+  recipe_apply: false
+- name: overcut
+  value: 0.0
+  recipe_apply: false
+- name: override_threshold
+  value: false
+  recipe_apply: false
+- name: threshold
+  value: 0.5
+  recipe_apply: false
+transformer_dicts:
+- name: Smooth
+  enabled: false
+  amount: 20
+  corner_angle_threshold: 45
+  recipe_apply: false
+- name: LeadInOutTransformer
+  enabled: false
+  lead_in_mm: 0.0
+  lead_out_mm: 0.0
+  auto: true
+  recipe_apply: false
+- name: PerforationTransformer
+  enabled: false
+  cut_length: 2.0
+  skip_length: 1.0
+  recipe_apply: false
+- name: CropTransformer
+  enabled: false
+  tolerance: 0.03
+  offset: 0.0
+  recipe_apply: false
+- name: Optimize
+  enabled: true
+  allow_flip: true
+  preserve_first: false
+  preserve_order: []
+  merge_scanlines: true
+  merge_max_gap_mm: 0.0
+  merge_tolerance: 0.05
+  best_start_point: false
+  prefer_corners: false
+  reorder_scanlines: false
+  recipe_apply: false
+- name: MergeLinesTransformer
+  enabled: true
+  tolerance: 0.01
+  recipe_apply: false
+- name: MultiPassTransformer
+  enabled: true
+  passes: 2
+  z_step_down: 0.0
+  recipe_apply: true
