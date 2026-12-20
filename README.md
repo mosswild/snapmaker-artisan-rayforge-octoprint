@@ -40,11 +40,12 @@ python3 octoprint/configure_octoprint_artisan_laser.py
 See [docs/artisan_40w_rayforge_sop.md](docs/artisan_40w_rayforge_sop.md) for the complete per-cut workflow, Pointer Alignment framing guide, and safety notes.
 
 ## Adapting for Other Snapmaker Laser Modules (10W, 20W, 2W IR)
-The `Snapmaker Marlin` dialect (`M2000` safety lock, enclosure fan/LEDs) and OctoPrint scripts work across Snapmaker laser modules. To use a module other than the 40W:
-- **Head profile (`rayforge/machines/`):** **40W** and **10W** heads are already included. For the **20W** or **2W IR** module, add a head in Rayforge's machine settings with its wattage, wavelength (`455 nm` diode / `1064 nm` IR), and spot size.
-- **Crosshair / pointer offset:** The `-21.6 mm` X offset (`pointer_offset_x`, `Zero Origin at Crosshair`, and the dialect postscript `G0 X21.6 Y0`) is specific to the **40W** red crosshair. For modules without an offset crosshair (such as the **10W**, which frames with a low-power beam), use **`Zero Origin Here`** (`G92 X0 Y0 Z0`) and update the dialect postscript return to `G0 X0 Y0`. For **20W** / **2W IR**, verify and set that module's crosshair offset if it uses one.
-- **Air assist (`M8`/`M9`):** Built into the **40W** and **20W** modules; turn off `air_assist` in recipes when using modules without an air pump (**10W**, **2W IR**).
-- **Recipes:** Calibrated/starter recipes are included for **40W** and **10W**. For **20W** or **2W IR**, start with Rayforge's **Material Test Grid** on scrap to dial in speed, power, and passes.
+The `Snapmaker Marlin` dialect (`M2000 L1` safety lock, enclosure fan `M2000 W2`, LEDs `M2000 W1`) and OctoPrint scripts work across Snapmaker laser modules, with a few module-specific differences:
+
+- **10W Diode (455 nm):** Already included as a head in `rayforge/machines/` (plus 4 starter recipes). Has no red crosshair or air pump (`air_assist` off). Its built-in camera is a Luban/touchscreen feature rather than a G-code workflow in Rayforge, so frame with a low-power beam (`frame_power_percent: 2.0`), zero with **`Zero Origin Here`** (`G92 X0 Y0 Z0`), and change the dialect postscript return from `G0 X21.6 Y0` to `G0 X0 Y0`.
+- **20W Diode (455 nm):** Supports Smart Air Assist (`M8`/`M9`) and red crosshair (`M2000 L13 P1/P0`), but its crosshair offset is on **Y** (~`15.1 mm`, `0 mm` X) rather than the 40W's `-21.6 mm` X. Add a 20W head in Rayforge and update `pointer_offset_x/y`, the crosshair zero/return macros, and the dialect postscript return to match.
+- **2W IR (1064 nm):** Supports red crosshair (`M2000 L13 P1/P0`) with its own calibrated offset (see **Settings → 2W Laser → Cross Line Indicator Offset** on the touchscreen) and has no air pump (`air_assist` off). It also adds **`M2000 L30 P<n>`** for **Standby Mode** (TEC thermal protection)—verify `P0`/`P1` behavior on your firmware before wiring it into `WORKFLOW_START` / `WORKFLOW_END` hooks.
+- **Recipes:** For 20W, 2W IR, or new materials, dial in speed, power, and passes with Rayforge's **Material Test Grid** on scrap first.
 
 ## Roadmap / TODO
 - [ ] **200W CNC Support (`Artisan CNC` profile):**
