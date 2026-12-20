@@ -48,6 +48,10 @@ The `Snapmaker Marlin` dialect (`M2000 L1` safety lock, enclosure fan `M2000 W2`
 - **Recipes:** For 20W, 2W IR, or new materials, dial in speed, power, and passes with Rayforge's **Material Test Grid** on scrap first.
 
 ## Roadmap / TODO
+- [ ] **Verify `M2000 L1` Safety Lock & Enclosure Door Interlock behavior (experiments to run):**
+  - **Door open at unlock:** With the enclosure door open, send `M1006`, then `M2000 L1 P0`, then `M1006` (and re-lock with `M2000 L1 P1`) to verify whether firmware refuses to unlock or if `M2000 L1 P0` overrides door-open protection.
+  - **Door opened while unlocked over USB:** With the door closed, send `M2000 L1 P0` and confirm `M1006` shows unlocked, then open the door and re-check `M1006` to verify whether opening the door immediately re-engages `safety_lock: LOCK` / kills laser power during a USB/OctoPrint job.
+  - **Compare against Snapmaker Luban:** Export a small 40W `.nc` job from Luban and inspect its header/footer to see whether Luban emits `M2000 L1 P0`/`P1` directly or relies on the touchscreen/controller, and update SOP/hooks accordingly (including `M1010` door-detection checks if needed).
 - [ ] **200W CNC Support (`Artisan CNC` profile):**
   - Add an **`Artisan CNC`** printer profile in OctoPrint with its own distinct UI Customizer navbar color (e.g., green `• CNC`) alongside `Artisan` (orange = 3D Print) and `Artisan Laser` (blue = Laser).
   - Add a CNC branch to OctoPrint's `afterPrintCancelled` / `afterPrintPaused` / `beforePrintResumed` Jinja2 scripts (lift Z clear of stock/clamps first, `M5` spindle off, keep steppers energized—no `M84`, no filament retract/hotend heating).
