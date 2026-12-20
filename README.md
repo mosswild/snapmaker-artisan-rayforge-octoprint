@@ -39,6 +39,13 @@ python3 octoprint/configure_octoprint_artisan_laser.py
 ### 3. Read the SOP
 See [docs/artisan_40w_rayforge_sop.md](docs/artisan_40w_rayforge_sop.md) for the complete per-cut workflow, Pointer Alignment framing guide, and safety notes.
 
+## Adapting for Other Lasers
+The OctoPrint Jinja2 safety-script pattern and Rayforge workflow structure work for any Marlin- or GRBL-based laser behind OctoPrint. To adapt these files for another machine:
+- **Bed dimensions & pointer offset:** Update workspace extents and `pointer_offset_x`/`pointer_offset_y` in the Rayforge machine YAML (`rayforge/machines/`), plus the `G92` / park coordinates in the macros.
+- **Snapmaker-specific `M2000` commands:** Replace or remove `M2000 L1` (laser lock/unlock), `M2000 L13` (crosshair), `M2000 W1` (enclosure LEDs), and `M2000 W2` (enclosure fan) in the machine hooks, dialect postscript, and OctoPrint scripts if your controller doesn't use Snapmaker Marlin extensions.
+- **Air assist:** Swap `M8`/`M9` in the dialect if your machine uses a different air-assist command (e.g., `M7`) or disable `air_assist` in the recipes if you don't have one.
+- **Recipes:** Treat the included 40W/10W speeds and power values as starting points and run Rayforge's **Material Test Grid** on scrap first.
+
 ## Roadmap / TODO
 - [ ] **200W CNC Support (`Artisan CNC` profile):**
   - Add an **`Artisan CNC`** printer profile in OctoPrint with its own distinct UI Customizer navbar color (e.g., green `• CNC`) alongside `Artisan` (orange = 3D Print) and `Artisan Laser` (blue = Laser).

@@ -112,7 +112,7 @@
 | **Air Assist On / Off** | `M8` / `M9` (40W air assist pump) | **No** (cuts only) |
 | **`WORKFLOW_END` Hook** | `M400`, `M5`, `M2000 L1 P1` (lock), double-blink `M2000 W1 P0/P100` | **No** (cuts only) |
 | **Dialect Postscript** | `M400`, `M5`, `M9`, `M2000 L1 P1`, `G0 X21.6 Y0 F3000` | Yes |
-| **OctoPrint `afterPrintCancelled`** | `M5`, `M9`, `M2000 L1 P1` *(followed by 3D-printer cancel lines)* | On Cancel |
+| **OctoPrint `afterPrintCancelled`** | `M5`, `M9`, `M2000 L1 P1` *(stops in place on `Artisan Laser`; 3D-printer cancel lines run only on other profiles)* | On Cancel |
 
 ---
 
