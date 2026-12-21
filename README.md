@@ -47,6 +47,9 @@ The `Snapmaker Marlin` dialect (`M2000 L1` safety lock, enclosure fan `M2000 W2`
 - **2W IR (1064 nm):** Supports red crosshair (`M2000 L13 P1/P0`) with its own calibrated offset (see **Settings → 2W Laser → Cross Line Indicator Offset** on the touchscreen) and has no air pump (`air_assist` off). It also adds **`M2000 L30 P<n>`** for **Standby Mode** (TEC thermal protection)—verify `P0`/`P1` behavior on your firmware before wiring it into `WORKFLOW_START` / `WORKFLOW_END` hooks.
 - **Recipes:** For 20W, 2W IR, or new materials, dial in speed, power, and passes with Rayforge's **Material Test Grid** on scrap first.
 
+## Companion Addon: Rayforge Web Pendant
+If your computer isn't right next to the Artisan while you're aligning stock or focusing the laser, check out [**rayforge-pendant**](https://github.com/mosswild/rayforge-pendant)—a Rayforge addon that serves a mobile-friendly web CNC pendant / control panel on your local network so you can jog, zero, frame, and trigger macros right from your phone or tablet.
+
 ## Roadmap / TODO
 - [ ] **Verify `M2000 L1` Safety Lock & Enclosure Door Interlock behavior (experiments to run):**
   - **Door open at unlock:** With the enclosure door open, send `M1006`, then `M2000 L1 P0`, then `M1006` (and re-lock with `M2000 L1 P1`) to verify whether firmware refuses to unlock or if `M2000 L1 P0` overrides door-open protection.
